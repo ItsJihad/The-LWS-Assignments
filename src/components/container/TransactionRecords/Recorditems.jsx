@@ -1,11 +1,21 @@
 import ExpenseItem from './ExpenseItem'
 import NoExpenseFound from './NoExpenseFound'
 
-function Recorditems() {
+function Recorditems({ expense, setExpense ,NotFound,setNotFound }) {
+  
+  if (!expense.length) {
+    setNotFound(true)
+  }
   return (
     <section className='space-y-3'>
-      <ExpenseItem/>
-      <NoExpenseFound/>
+      {
+        NotFound && <NoExpenseFound />
+      }
+      {
+        NotFound || <ExpenseItem {...{ expense, setExpense }} />
+      }
+
+
     </section>
   )
 }

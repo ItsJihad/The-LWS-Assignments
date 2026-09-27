@@ -8,8 +8,6 @@ function App() {
   const [expense, setExpense] = useState(data[0])
   const [summary, setSummary] = useState(data[1])
 
-  console.log(expense);
-
   return (
     <>
       <Navbar />
