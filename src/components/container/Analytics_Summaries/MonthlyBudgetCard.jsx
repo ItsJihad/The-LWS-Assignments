@@ -1,15 +1,18 @@
-function MonthlyBudgetCard() {
+function MonthlyBudgetCard({ summary }) {
   return (
     <div className="bg-gradient-to-br from-[#FFF5E6] to-[#FAD4C0]/40 rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow lg:col-span-2 flex flex-col justify-between">
 
       <div className="flex items-center justify-between">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Monthly Budget Target
+            {summary[2].title}
           </span>
 
           <h3 className="text-xl font-bold text-[#111827] mt-0.5">
-            $4,000.00 Limit
+            ${summary[2].value.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            })} Limit
           </h3>
         </div>
 
@@ -22,15 +25,21 @@ function MonthlyBudgetCard() {
             className="text-lg font-bold font-mono text-[#16A34A]"
             id="budgetRemainingDisplay"
           >
-            $1,155.00
+            ${summary[2].remaining.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            })}
           </p>
         </div>
       </div>
 
       <div className="my-4">
         <div className="flex items-center justify-between text-xs font-medium text-[#111827] mb-1.5">
-          <span>Spent: 71.1%</span>
-          <span>Limit: $4,000.00</span>
+          <span>{summary[2].spentPercentage.toFixed(1)}%</span>
+          <span>Limit: ${summary[2].value.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          })}</span>
         </div>
 
         <div className="w-full bg-white/70 h-3 rounded-full overflow-hidden p-0.5 border border-[#111827]/10">
@@ -49,7 +58,7 @@ function MonthlyBudgetCard() {
         </span>
 
         <span className="font-medium">
-          28 Days Left
+          {summary[2].daysLeft} Days Left
         </span>
       </div>
 

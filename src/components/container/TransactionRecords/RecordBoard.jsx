@@ -6,7 +6,7 @@ function RecordBoard() {
             <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
                     <h2 className="text-lg font-bold text-[#111827]">Transactions &amp; Records</h2>
-                    <span id="activeCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#80A1C1]/20 text-[#111827]">
+                    <span id="activeCountBadge" className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#80A1C1]/20 text-[#111827]">
                         6 Records
                     </span>
                 </div>
@@ -15,9 +15,9 @@ function RecordBoard() {
                 </div>
             </div>
 
-      
 
-            <Recorditems/>
+
+            <Recorditems />
         </section>
     )
 }

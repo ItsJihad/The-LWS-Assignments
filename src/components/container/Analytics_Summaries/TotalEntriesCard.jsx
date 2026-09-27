@@ -1,11 +1,11 @@
-function TotalEntriesCard() {
+function TotalEntriesCard({ summary }) {
   return (
     <div className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
-      
+
       <div>
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Total Entries
+            {summary[1].title}
           </span>
 
           <span className="p-2 rounded-xl bg-[#80A1C1]/15 text-[#80A1C1]">
@@ -30,12 +30,12 @@ function TotalEntriesCard() {
           className="text-3xl font-extrabold font-mono text-[#111827] tracking-tight"
           id="totalEntriesDisplay"
         >
-          6 Items
+          {summary[1].value} {summary[1].suffix}
         </div>
       </div>
 
       <div className="mt-4 pt-3 border-t border-[#111827]/5 flex items-center justify-between text-xs text-[#6B7280]">
-        <span>Active in list</span>
+        <span>{summary[1].period}</span>
 
         <span
           className="font-medium text-[#111827]"

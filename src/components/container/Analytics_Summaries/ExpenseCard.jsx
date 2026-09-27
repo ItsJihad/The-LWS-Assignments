@@ -1,13 +1,14 @@
-function ExpenseCard() {
+function ExpenseCard({ summary }) {
+
   return (
     <div className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
-      
+
       <div className="absolute -top-6 -right-6 w-24 h-24 bg-[#FAD4C0]/40 rounded-full blur-2xl pointer-events-none"></div>
 
       <div>
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Total Expense
+            {summary[0].title}
           </span>
 
           <span className="p-2 rounded-xl bg-[#FFF5E6] text-[#D97706]">
@@ -32,7 +33,7 @@ function ExpenseCard() {
           className="text-3xl font-extrabold font-mono text-[#111827] tracking-tight"
           id="totalExpenseDisplay"
         >
-          $2,845.00
+          {(summary[0].value).toLocaleString()}
         </div>
       </div>
 
@@ -56,7 +57,7 @@ function ExpenseCard() {
           Dynamic Live Calc
         </span>
 
-        <span>This Month</span>
+        <span>{summary[0].period}</span>
       </div>
     </div>
   );
