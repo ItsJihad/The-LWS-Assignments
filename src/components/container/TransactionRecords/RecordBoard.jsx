@@ -1,6 +1,9 @@
+import { useContext } from "react"
 import Recorditems from "./Recorditems.jsx"
+import ExpenseContext from "../../../context/index.js"
 
-function RecordBoard({ expense, setExpense ,NotFound,setNotFound}) {
+function RecordBoard(  ) {
+    const {expense}=useContext(ExpenseContext)
     return (
         <section className='space-y-4'>
             <div className="flex items-center justify-between px-1">
@@ -17,7 +20,7 @@ function RecordBoard({ expense, setExpense ,NotFound,setNotFound}) {
 
 
 
-            <Recorditems {...{ expense, setExpense,NotFound ,setNotFound}} />
+            <Recorditems />
         </section>
     )
 }

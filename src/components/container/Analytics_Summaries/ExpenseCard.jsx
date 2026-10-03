@@ -1,4 +1,8 @@
-function ExpenseCard({ summary }) {
+import { useContext } from "react";
+import ExpenseContext from "../../../context";
+
+function ExpenseCard( ) {
+  const {summary} =useContext(ExpenseContext)
 
   return (
     <div className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">

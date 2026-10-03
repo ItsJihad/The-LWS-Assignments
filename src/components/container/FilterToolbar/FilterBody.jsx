@@ -1,7 +1,7 @@
 import CategoryFilter from "./CategoryFilter";
 import SortControls from "./SortControls";
 
-function FilterBody({expense}) {
+function FilterBody() {
   return (
     <section className="bg-white rounded-3xl p-5 sm:p-6 border border-[#111827]/10 shadow-sm space-y-4">
       <div className="block md:hidden w-full">
@@ -31,7 +31,7 @@ function FilterBody({expense}) {
         </div>
       </div>
       <div className="lg:flex gap-5">
-        <CategoryFilter expense={expense} />
+        <CategoryFilter />
         <SortControls />
       </div>
     </section>

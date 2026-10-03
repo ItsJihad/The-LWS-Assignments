@@ -1,4 +1,8 @@
-function MonthlyBudgetCard({ summary }) {
+import { useContext } from "react";
+import ExpenseContext from "../../../context";
+
+function MonthlyBudgetCard() {
+  const { summary } = useContext(ExpenseContext)
   return (
     <div className="bg-gradient-to-br from-[#FFF5E6] to-[#FAD4C0]/40 rounded-3xl p-6 border border-[#111827]/10 shadow-sm hover:shadow-md transition-shadow lg:col-span-2 flex flex-col justify-between">
 

@@ -1,4 +1,10 @@
-function MiniCard({ expense }) {
+import { useContext } from "react";
+import ExpenseContext from "../../../context";
+
+function MiniCard() {
+    const { expense } = useContext(ExpenseContext)
+
+
     return (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" >
             {

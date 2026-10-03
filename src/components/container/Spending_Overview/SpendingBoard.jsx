@@ -1,6 +1,8 @@
+
 import MiniCard from "./MiniCard"
 
-function SpendingBoard({expense}) {
+function SpendingBoard() {
+
     return (
         <section className="bg-white rounded-3xl p-6 border border-[#111827]/10 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
@@ -13,7 +15,7 @@ function SpendingBoard({expense}) {
                 </div>
             </div>
 
-            <MiniCard expense={expense}/>
+            <MiniCard />
         </section>
     )
 }

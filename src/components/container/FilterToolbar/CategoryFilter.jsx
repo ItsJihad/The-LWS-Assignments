@@ -1,4 +1,8 @@
-function CategoryFilter({ expense }) {
+import { useContext } from "react";
+import ExpenseContext from "../../../context";
+
+function CategoryFilter() {
+  const { expense } = useContext(ExpenseContext)
   return (
     <div
       className="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 scrollbar-none"
