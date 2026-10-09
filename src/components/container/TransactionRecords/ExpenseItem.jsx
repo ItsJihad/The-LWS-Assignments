@@ -1,11 +1,22 @@
 import { useContext } from "react";
 import ExpenseContext from "../../../context";
-
+import Ultimate_MODAL from "../Ultimate_MODAL.jsx";
 function ExpenseItem() {
-  const { CurrentExpense, deleteExpense  } = useContext(ExpenseContext)
- 
+  const { CurrentExpense, deleteExpense, OpenModal, setOpenModal, editExpense, modalData, setModaldata } = useContext(ExpenseContext)
+
+
+  const handleEditModal = (exp) => {
+    editExpense(exp)
+    setOpenModal(true)
+    setModaldata(exp)
+  }
+
+
+
+
   return (
     <>
+      {OpenModal && <Ultimate_MODAL {...{ setOpenModal, modalData, setModaldata }} />}
       {CurrentExpense.map((exp) => (
         <div
           key={exp.id}
@@ -84,7 +95,8 @@ function ExpenseItem() {
             <div className="flex items-center gap-1.5">
               {/* Edit Button */}
               <button
-                title="Edit Expense"
+                onClick={() => handleEditModal(exp)}
+                title="EditExpense"
                 className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#FAD4C0] text-[#111827] border border-[#111827]/10 transition-colors cursor-pointer"
               >
                 <svg
@@ -105,8 +117,8 @@ function ExpenseItem() {
 
               {/* Delete Button */}
               <button
-                title="Delete Expense"
-                onClick={()=>deleteExpense(exp.id)}
+                title="DeleteExpense"
+                onClick={() => deleteExpense(exp.id)}
                 className="p-2 rounded-xl bg-[#FFF5E6] hover:bg-[#DC2626]/15 hover:text-[#DC2626] text-[#111827] border border-[#111827]/10 transition-colors cursor-pointer"
               >
                 <svg
