@@ -9,7 +9,7 @@ export function ExpenseActions(dispatch) {
     editExpense: (expense) =>
       dispatch({
         type: "edit",
-        expense,
+        expense, 
       }),
 
     deleteExpense: (id) =>

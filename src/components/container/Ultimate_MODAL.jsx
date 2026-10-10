@@ -2,13 +2,12 @@ import { useContext } from "react";
 import ExpenseContext from "../../context";
 
 function Ultimate_MODAL() {
-    const { setOpenModal, modalData, setModaldata, addExpense, editExpense } = useContext(ExpenseContext);
-
+    const { setOpenModal, modalData, setModaldata, addExpense, editExpense } =
+        useContext(ExpenseContext);
 
     const CloseAndClean = () => {
         setModaldata({});
         setOpenModal(false);
-
     };
 
     const handleChange = (e) => {
@@ -20,22 +19,23 @@ function Ultimate_MODAL() {
         }));
     };
 
-
-
     const handleSubmit = (e) => {
         e.preventDefault();
 
         const expenseData = {
             ...modalData,
             amount: Number(modalData.amount),
-
         };
-
 
         if (modalData.id == null) {
             addExpense({
                 ...expenseData,
                 id: crypto.randomUUID(),
+                date: new Date().toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                }),
             });
         } else {
             editExpense(expenseData);
@@ -43,11 +43,7 @@ function Ultimate_MODAL() {
 
         setOpenModal(false);
         setModaldata({});
-    }
-
-
-
-
+    };
 
     return (
         <section className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/50 backdrop-blur-xs transition-opacity duration-200">
@@ -172,7 +168,7 @@ function Ultimate_MODAL() {
                                 <input
                                     type="number"
                                     id="expenseAmount"
-                                    value={modalData.amount}
+                                    value={modalData.amount ?? ""}
                                     name="amount"
                                     onChange={(e) => handleChange(e)}
                                     step="0.01"
@@ -211,16 +207,31 @@ function Ultimate_MODAL() {
                                     required
                                 >
                                     <option value="">Select category</option>
-                                    <option value="Food" data-icon="🍱">🍱 Food</option>
-                                    <option value="Rent" data-icon="🏠">🏠 Rent</option>
-                                    <option value="Entertainment" data-icon="🎬">🎬 Entertainment</option>
-                                    <option value="Medical" data-icon="💊">💊 Medical</option>
-                                    <option value="Utilities" data-icon="⚡">⚡ Utilities</option>
-                                    <option value="Shopping" data-icon="🛍️">🛍️ Shopping</option>
-                                    <option value="Education" data-icon="📚">📚 Education</option>
-                                    <option value="Other" data-icon="✨">✨ Other</option>
+                                    <option value="Food" data-icon="🍱">
+                                        🍱 Food
+                                    </option>
+                                    <option value="Rent" data-icon="🏠">
+                                        🏠 Rent
+                                    </option>
+                                    <option value="Entertainment" data-icon="🎬">
+                                        🎬 Entertainment
+                                    </option>
+                                    <option value="Medical" data-icon="💊">
+                                        💊 Medical
+                                    </option>
+                                    <option value="Utilities" data-icon="⚡">
+                                        ⚡ Utilities
+                                    </option>
+                                    <option value="Shopping" data-icon="🛍️">
+                                        🛍️ Shopping
+                                    </option>
+                                    <option value="Education" data-icon="📚">
+                                        📚 Education
+                                    </option>
+                                    <option value="Other" data-icon="✨">
+                                        ✨ Other
+                                    </option>
                                 </select>
-
                                 <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#111827]">
                                     <svg
                                         className="h-4 w-4"
@@ -254,7 +265,7 @@ function Ultimate_MODAL() {
                             id="expenseDate"
                             name="date"
                             onChange={(e) => handleChange(e)}
-                            value={modalData.date}
+                            value={modalData.date ?? ""}
                             className="w-full px-4 py-2.5 bg-[#FFF5E6]/40 border border-[#111827]/15 rounded-xl text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#80A1C1] focus:bg-white transition-all"
                             required
                         />
@@ -276,7 +287,7 @@ function Ultimate_MODAL() {
                             id="expenseNote"
                             rows="2"
                             name="description"
-                            value={modalData.description}
+                            value={modalData.description ?? ""}
                             onChange={(e) => handleChange(e)}
                             placeholder="Add brief details about this expense..."
                             className="w-full px-4 py-2 bg-[#FFF5E6]/40 border border-[#111827]/15 rounded-xl text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#80A1C1] focus:bg-white transition-all resize-none"
