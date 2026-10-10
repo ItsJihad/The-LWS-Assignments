@@ -1,25 +1,22 @@
-import { useContext } from 'react'
-import ExpenseContext from '../../../context'
-import ExpenseItem from './ExpenseItem'
-import NoExpenseFound from './NoExpenseFound'
+import { useContext } from "react";
+import ExpenseContext from "../../../context";
+import ExpenseItem from "./ExpenseItem";
+import NoExpenseFound from "./NoExpenseFound";
+import Ultimate_MODAL from "../Ultimate_MODAL.jsx";
 
 function Recorditems() {
-  const { expense, setExpense, NotFound, setNotFound } = useContext(ExpenseContext)
-  if (!expense.length) {
-    setNotFound(true)
-  }
+  const { CurrentExpense, OpenModal } = useContext(ExpenseContext);
+
+  const NotFound = CurrentExpense.length === 0;
+
   return (
-    <section className='space-y-3'>
-      {
-        NotFound && <NoExpenseFound />
-      }
-      {
-        NotFound || <ExpenseItem {...{ expense, setExpense }} />
-      }
-
-
+    <section className="space-y-3">
+      {OpenModal && <Ultimate_MODAL />}
+      {NotFound ? (
+        <NoExpenseFound />
+      ) : <ExpenseItem />}
     </section>
-  )
+  );
 }
 
-export default Recorditems
+export default Recorditems;

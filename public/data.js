@@ -54,34 +54,4 @@ const expenses = [
     amount: 1200,
   },
 ];
-
-const data = [
-  expenses,
-
-  [
-    {
-      id: 1,
-      title: "Total Expense",
-      value: expenses.reduce((sum, item) => sum + item.amount, 0),
-      period: "This Month",
-    },
-    {
-      id: 2,
-      title: "Total Entries",
-      value: expenses.length,
-      suffix: "Items",
-      period: "Active in list",
-    },
-    {
-      id: 3,
-      title: "Monthly Budget Target",
-      value: 4000,
-      remaining: 4000 - expenses.reduce((sum, item) => sum + item.amount, 0),
-      spentPercentage:
-        (expenses.reduce((sum, item) => sum + item.amount, 0) / 4000) * 100,
-      daysLeft: 28,
-    },
-  ],
-];
-
-export default data;
+export default expenses;

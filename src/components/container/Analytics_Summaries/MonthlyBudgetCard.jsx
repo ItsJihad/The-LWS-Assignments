@@ -50,7 +50,7 @@ function MonthlyBudgetCard() {
           <div
             id="budgetProgressBar"
             className="bg-[#111827] h-full rounded-full transition-all duration-500"
-            style={{ width: "71.1%" }}
+            style={{ width: `${summary[2].spentPercentage.toFixed(1)}%` }}
           ></div>
         </div>
       </div>

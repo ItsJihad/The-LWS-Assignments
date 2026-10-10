@@ -1,6 +1,6 @@
 function NoExpenseFound() {
   return (
-    <div className="bg-white rounded-2xl p-8 sm:p-10 border border-[#111827]/10 shadow-sm flex flex-col items-center justify-center text-center min-h-[240px]">
+    <div className="bg-white rounded-2xl p-8 sm:p-10 border border-[#111827]/10 shadow-sm flex flex-col items-center justify-center text-center">
 
       {/* Icon */}
       <div className="w-14 h-14 rounded-2xl bg-[#FFF5E6] border border-[#111827]/10 flex items-center justify-center text-2xl mb-4">

@@ -2,7 +2,7 @@ import { useContext } from "react";
 import ExpenseContext from "../../../context";
 
 function CategoryFilter() {
-  const { expense } = useContext(ExpenseContext)
+  const { CurrentExpense } = useContext(ExpenseContext)
   return (
     <div
       className="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 scrollbar-none"
@@ -15,9 +15,8 @@ function CategoryFilter() {
         All Categories
       </button>
 
-      {expense.map(exp => (
+      {CurrentExpense.map(exp => (
         <button key={exp.id}
-          data-category="Food"
           className="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#FFF5E6] hover:bg-[#FAD4C0]/50 text-[#111827] transition-all cursor-pointer border border-[#111827]/10"
         >
           {exp.icon} {exp.category}
