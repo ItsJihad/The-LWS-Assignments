@@ -1,18 +1,7 @@
 export default function ExpenseReducer(CurrentExpense, action) {
   switch (action.type) {
     case "add": {
-      return [
-        ...CurrentExpense,
-        {
-          id: action.expense.id,
-          title: action.expense.title,
-          category: action.expense.category,
-          icon: action.expense.icon,
-          date: action.expense.date,
-          description: action.expense.description,
-          amount: action.expense.amount,
-        },
-      ];
+      return [...CurrentExpense, action.expense];
     }
     case "edit": {
       return CurrentExpense.map((expense) => {

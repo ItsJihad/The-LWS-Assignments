@@ -9,14 +9,14 @@ function ExpenseProvider({ children }) {
     const [CurrentExpense, dispatch] = useReducer(ExpenseReducer, expense)
     const action = ExpenseActions(dispatch)
     const [OpenModal, setOpenModal] = useState(false)
-    const [modalData,setModaldata]=useState("")
+    const [modalData, setModaldata] = useState("")
 
     //--------------------------------Summary----------------------------------------
     const totalExpense = CurrentExpense.reduce(
         (sum, item) => sum + item.amount,
         0
     );
-
+    
     const summary = [
         {
             id: 1,
@@ -43,11 +43,11 @@ function ExpenseProvider({ children }) {
 
     //---------------------------------Modal Functions-------------------------------
 
- 
+
 
 
     return (
-        <ExpenseContext.Provider value={{ summary, CurrentExpense, ...action, OpenModal, setOpenModal,modalData,setModaldata}}>
+        <ExpenseContext.Provider value={{ summary, CurrentExpense, ...action, OpenModal, setOpenModal, modalData, setModaldata,}}>
             {children}
         </ExpenseContext.Provider>
     )

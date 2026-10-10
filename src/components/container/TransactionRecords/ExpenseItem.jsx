@@ -1,22 +1,22 @@
 import { useContext } from "react";
 import ExpenseContext from "../../../context";
-import Ultimate_MODAL from "../Ultimate_MODAL.jsx";
 function ExpenseItem() {
-  const { CurrentExpense, deleteExpense, OpenModal, setOpenModal, editExpense, modalData, setModaldata } = useContext(ExpenseContext)
-
+  const {
+    CurrentExpense,
+    deleteExpense,
+    setOpenModal,
+    editExpense,
+    setModaldata,
+  } = useContext(ExpenseContext);
 
   const handleEditModal = (exp) => {
-    editExpense(exp)
-    setOpenModal(true)
-    setModaldata(exp)
-  }
-
-
-
+    editExpense(exp);
+    setOpenModal(true);
+    setModaldata(exp);
+  };
 
   return (
     <>
-      {OpenModal && <Ultimate_MODAL {...{ setOpenModal, modalData, setModaldata }} />}
       {CurrentExpense.map((exp) => (
         <div
           key={exp.id}
