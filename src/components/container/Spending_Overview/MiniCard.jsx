@@ -3,7 +3,7 @@ import ExpenseContext from "../../../context";
 
 function MiniCard() {
   const { CurrentExpense } = useContext(ExpenseContext);
-//GPT HELPED here
+
   const categoryTotals = CurrentExpense.reduce((totals, exp) => {
     const category = exp.category;
 
@@ -19,8 +19,6 @@ function MiniCard() {
     return totals;
   }, {});
 
-  //mainly used to reduce the category and value into single value for each category, so that we can display the total amount spent in each category.
-//--------------------------------------------------------------------
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
       {Object.entries(categoryTotals).map(([category, data]) => (

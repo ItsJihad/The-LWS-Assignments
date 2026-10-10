@@ -6,7 +6,9 @@ export default function ExpenseReducer(CurrentExpense, action) {
     case "edit": {
       return CurrentExpense.map((expense) => {
         if (expense.id === action.expense.id) {
+
           return { ...expense, ...action.expense }; //replaces with the new OBJECT
+
         }
         return expense;
       });
