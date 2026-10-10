@@ -1,11 +1,9 @@
 import { useContext } from "react";
 import ExpenseContext from "../../context";
 
-
-
-
 function Ultimate_MODAL() {
-  const { setOpenModal, modalData, setModaldata, addExpense, editExpense } = useContext(ExpenseContext);
+  const { setOpenModal, modalData, setModaldata, addExpense, editExpense } =
+    useContext(ExpenseContext);
 
   const CloseAndClean = () => {
     setModaldata({});
@@ -21,39 +19,38 @@ function Ultimate_MODAL() {
     }));
   };
 
-///CHAT GPT HELPED HERE
+  ///CHAT GPT HELPED HERE
   const toDateInputValue = (dateValue) => {
-  if (!dateValue) return "";
+    if (!dateValue) return "";
 
-  if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
-    return dateValue;
-  }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+      return dateValue;
+    }
 
-  const parsedDate = new Date(dateValue);
-  if (Number.isNaN(parsedDate.getTime())) return "";
+    const parsedDate = new Date(dateValue);
+    if (Number.isNaN(parsedDate.getTime())) return "";
 
-  const year = parsedDate.getFullYear();
-  const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
-  const day = String(parsedDate.getDate()).padStart(2, "0");
+    const year = parsedDate.getFullYear();
+    const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
+    const day = String(parsedDate.getDate()).padStart(2, "0");
 
-  return `${year}-${month}-${day}`;
-};
+    return `${year}-${month}-${day}`;
+  };
 
-const formatExpenseDate = (dateValue) => {
-  const dateInputValue = toDateInputValue(dateValue);
-  if (!dateInputValue) return "";
+  const formatExpenseDate = (dateValue) => {
+    const dateInputValue = toDateInputValue(dateValue);
+    if (!dateInputValue) return "";
 
-  const [year, month, day] = dateInputValue.split("-").map(Number);
+    const [year, month, day] = dateInputValue.split("-").map(Number);
 
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
+    return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
 
-//-------------------------------------------
-
+  //-------------------------------------------
 
   const handleSubmit = (e) => {
     e.preventDefault();
