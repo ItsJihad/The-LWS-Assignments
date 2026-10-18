@@ -1,28 +1,9 @@
-import { useEffect, useState } from "react";
-import FetchAPI from "../utils/FetchAPI";
 import ApiContext from "./ApiContext";
+import useFetch from "../hooks/useFetch";
 
 const ApiProvider = ({ children }) => {
-  const [AllBooks, setAllBooks] = useState([]);
-  const [loader, setLoader] = useState(false);
-
-  useEffect(() => {
-    const getBooks = async () => {
-      try {
-        setLoader(true);
-        const data = await FetchAPI("http://localhost:4020/api/books");
-
-        setAllBooks(data.data);
-      } catch (error) {
-        console.error("Failed to fetch books:", error);
-      } finally {
-        setLoader(false);
-      }
-    };
-
-    getBooks();
-  }, []);
-
+  const {Apidata,loader}=useFetch('http://localhost:4020/api/books')
+  let AllBooks=Apidata
   return (
     <ApiContext.Provider value={{ AllBooks, loader }}>
       {children}
