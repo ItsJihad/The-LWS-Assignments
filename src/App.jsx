@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import BookGrid from "./components/BookGrid";
 import CatalogControls from "./components/CatalogControls";
 import Footer from "./components/Footer";
@@ -6,8 +7,11 @@ import HeroBanner from "./components/HeroBanner";
 import MobileFilterChips from "./components/MobileFilterChips";
 import SidebarFilters from "./components/SidebarFilters";
 import ToastContainer from "./components/ToastContainer";
+import ApiContext from "./context/ApiContext";
 
 export default function App() {
+  const { AllBooks } = useContext(ApiContext);
+
   return (
     <div className="min-h-screen flex flex-col antialiased selection:bg-[#0077BC] selection:text-white bg-[#0A0A0A] text-[#F3F4F6] overflow-x-hidden">
       <ToastContainer />
@@ -24,8 +28,7 @@ export default function App() {
 
           <section className="flex-1 w-full">
             <CatalogControls />
-
-            <BookGrid />
+            <BookGrid Books={AllBooks} />
           </section>
         </div>
       </main>
