@@ -1,17 +1,19 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import BookGrid from "./components/Books/BookGrid";
+import ToastContainer from "./components/Common/ToastContainer";
 import CatalogControls from "./components/Filters/CatalogControls";
 import MobileFilterChips from "./components/Filters/MobileFilterChips";
 import SidebarFilters from "./components/Filters/SidebarFilters";
 import Footer from "./components/Layout/Footer";
 import Header from "./components/Layout/Header";
 import HeroBanner from "./components/Layout/HeroBanner";
-import ToastContainer from "./components/Common/ToastContainer";
 import ApiContext from "./context/ApiContext";
 
 export default function App() {
   const { AllBooks } = useContext(ApiContext);
+  console.log(`allbooks are total ${AllBooks.length}`);
 
+  const [loadedBooks, setLoadedBooks] = useState(50);
   return (
     <div className="min-h-screen flex flex-col antialiased selection:bg-[#0077BC] selection:text-white bg-[#0A0A0A] text-[#F3F4F6] overflow-x-hidden">
       <ToastContainer />
@@ -25,10 +27,10 @@ export default function App() {
         <MobileFilterChips />
 
         <div className="flex flex-col lg:flex-row gap-8 items-start">
-          <SidebarFilters />
+          <SidebarFilters setLoadedBooks={setLoadedBooks} />
 
           <section className="flex-1 w-full">
-            <CatalogControls />
+            <CatalogControls loadedBooks={loadedBooks} />
             <BookGrid Books={AllBooks} />
           </section>
         </div>

@@ -1,9 +1,12 @@
-export default function CatalogControls() {
+export default function CatalogControls({ loadedBooks }) {
+
+  console.log(`loader is ${loadedBooks}`);
+
   return (
     <div className="bg-[#111111] border border-neutral-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
       <div className="flex items-center gap-3">
         <span id="books-count" className="font-display text-sm sm:text-base text-white tracking-wide uppercase">
-          50 Books available
+          {loadedBooks} Books available
         </span>
       </div>
 
@@ -16,7 +19,7 @@ export default function CatalogControls() {
           <select
             id="sort-select"
             defaultValue="newest"
-            className="w-full sm:w-auto appearance-none bg-neutral-900 border border-neutral-700 text-white text-xs font-mono-code font-bold rounded-xl pl-3.5 pr-8 py-2.5 focus:outline-none focus:border-[#0077BC] cursor-pointer min-h-[44px]"
+            className="w-full sm:w-auto appearance-none bg-neutral-900 border border-neutral-700 text-white text-xs font-mono-code font-bold rounded-xl pl-3.5 pr-8 py-2.5 focus:outline-none focus:border-[#0077BC] cursor-pointer "
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>

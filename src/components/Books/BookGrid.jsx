@@ -4,7 +4,6 @@ import BookCard from "../Books/BookCard";
 
 export default function BookGrid({ Books }) {
   const { filteredBooks } = useContext(ApiContext);
-  console.log(filteredBooks);
 
   return (
     <>

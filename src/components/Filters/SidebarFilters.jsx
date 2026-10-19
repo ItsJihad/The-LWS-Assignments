@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import ApiContext from "../../context/ApiContext";
 import useFetch from "../../hooks/useFetch";
 
-export default function SidebarFilters() {
+export default function SidebarFilters({ setLoadedBooks }) {
   const { setFilteredBooks, setLoader } = useContext(ApiContext);
   const [activeGenre, setActiveGenre] = useState(null);
   const [activeRating, setActiveRating] = useState(0);
@@ -14,6 +14,7 @@ export default function SidebarFilters() {
     setActiveGenre(null)
     setLoader(false);
     setActiveRating(0)
+    setLoadedBooks(50);
   };
 
   const HandleGenre = (genre) => {
@@ -24,10 +25,13 @@ export default function SidebarFilters() {
         .then((res) => res.json())
         .then((data) => {
           setFilteredBooks(data.data);
+          setLoadedBooks(data.data.length);
+
         });
     } catch (error) {
       console.error(error);
     }
+
     setLoader(false);
   };
 
@@ -39,6 +43,7 @@ export default function SidebarFilters() {
         .then((res) => res.json())
         .then((data) => {
           setFilteredBooks(data.data);
+          setLoadedBooks(data.data.length);
         });
     } catch (error) {
       console.error(error);
@@ -51,7 +56,7 @@ export default function SidebarFilters() {
   return (
     <aside
       id="sidebar-filters"
-      className="hidden lg:block w-full lg:w-72 bg-[#111111] border border-neutral-800 rounded-2xl p-6 shadow-xl flex-shrink-0 lg:sticky lg:top-28 transition-all"
+      className="hidden lg:block w-full lg:w-72 bg-[#111111] border border-neutral-800 rounded-2xl p-6 shadow-xl   lg:sticky lg:top-28 transition-all"
     >
       <div className="flex items-center justify-between pb-4 mb-6 border-b border-neutral-800">
         <div className="flex items-center gap-2 text-white">
