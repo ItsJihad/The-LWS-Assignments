@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import FetchAPI from "../utils/FetchAPI";
 
 function useFetch(url) {
-    const [Apidata, setApidata] = useState([]);
+  const [Apidata, setApidata] = useState([]);
   const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     const getBooks = async () => {
+      if (!url) return;
       try {
         setLoader(true);
         const data = await FetchAPI(url);
@@ -21,6 +22,6 @@ function useFetch(url) {
 
     getBooks();
   }, [url]);
-  return {Apidata,loader}
+  return { Apidata, loader };
 }
-export default useFetch
+export default useFetch;
