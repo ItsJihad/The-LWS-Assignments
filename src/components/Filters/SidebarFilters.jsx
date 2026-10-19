@@ -5,13 +5,15 @@ import useFetch from "../../hooks/useFetch";
 export default function SidebarFilters() {
   const { setFilteredBooks, setLoader } = useContext(ApiContext);
   const [activeGenre, setActiveGenre] = useState(null);
+  const [activeRating, setActiveRating] = useState(0);
   const { Apidata: Genres } = useFetch("http://localhost:4020/api/genres");
-
 
   const HandleReset = () => {
     setLoader(true);
     setFilteredBooks(null);
+    setActiveGenre(null)
     setLoader(false);
+    setActiveRating(0)
   };
 
   const HandleGenre = (genre) => {
@@ -29,7 +31,6 @@ export default function SidebarFilters() {
     setLoader(false);
   };
 
-
   const HandleRating = (rating) => {
     setLoader(true);
     try {
@@ -43,7 +44,9 @@ export default function SidebarFilters() {
       console.error(error);
     }
     setLoader(false);
-  }
+    setActiveGenre(null);
+
+  };
 
   return (
     <aside
@@ -101,23 +104,38 @@ export default function SidebarFilters() {
       </div>
 
       {/* Filter by Rating */}
+
       <div className="mb-6">
         <label className="font-mono-code text-xs uppercase font-bold text-neutral-400 tracking-wider block mb-3">
           Minimum Rating
         </label>
+
         <div className="space-y-2">
           <button
-            onClick={() => HandleReset()}
+            onClick={() => {
+              setActiveRating(0);
+              HandleReset();
+            }}
             data-rating="0"
-            className="filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between bg-[#0077BC] text-white border-[#0077BC]"
+            className={`filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between ${activeRating === 0
+              ? "bg-[#0077BC] text-white border-[#0077BC]"
+              : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+              }`}
           >
             <span>Any Rating</span>
             <span>All</span>
           </button>
+
           <button
-            onClick={() => HandleRating(4.8)}
+            onClick={() => {
+              setActiveRating(4.8);
+              HandleRating(4.8);
+            }}
             data-rating="4.8"
-            className="filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+            className={`filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between ${activeRating === 4.8
+              ? "bg-[#0077BC] text-white border-[#0077BC]"
+              : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+              }`}
           >
             <span className="flex items-center gap-1 text-amber-400">
               ★ ★ ★ ★ ★
@@ -126,9 +144,15 @@ export default function SidebarFilters() {
           </button>
 
           <button
-            onClick={() => HandleRating(4.6)}
+            onClick={() => {
+              setActiveRating(4.6);
+              HandleRating(4.6);
+            }}
             data-rating="4.6"
-            className="filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+            className={`filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between ${activeRating === 4.6
+              ? "bg-[#0077BC] text-white border-[#0077BC]"
+              : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+              }`}
           >
             <span className="flex items-center gap-1 text-amber-400">
               ★ ★ ★ ★ ☆
@@ -137,6 +161,7 @@ export default function SidebarFilters() {
           </button>
         </div>
       </div>
+
 
       {/* Helper Note */}
       <div className="p-4 bg-neutral-900/60 rounded-xl border border-neutral-800/80 text-[11px] text-neutral-400 leading-relaxed font-mono-code">
