@@ -63,7 +63,7 @@ export default function HeroBanner() {
                 href="#books-catalog"
                 className="px-6 py-3.5 bg-[#0077BC] hover:bg-[#006097] text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-[#0077BC]/30 hover:shadow-[#0077BC]/50 hover:-translate-y-0.5 transition-all min-h-[48px]"
               >
-                <span>Explore 50 Books</span>
+                <span>Explore {AllBooks.length} Books</span>
                 <svg
                   className="w-4 h-4"
                   fill="none"
