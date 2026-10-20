@@ -11,7 +11,7 @@ import ApiContext from "./context/ApiContext";
 
 export default function App() {
   const { AllBooks } = useContext(ApiContext);
-  console.log(`allbooks are total ${AllBooks.length}`);
+
 
   const [loadedBooks, setLoadedBooks] = useState(50);
   return (
@@ -24,7 +24,7 @@ export default function App() {
         id="books-catalog"
         className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full scroll-mt-20"
       >
-        <MobileFilterChips />
+        <MobileFilterChips setLoadedBooks={setLoadedBooks} />
 
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           <SidebarFilters setLoadedBooks={setLoadedBooks} />

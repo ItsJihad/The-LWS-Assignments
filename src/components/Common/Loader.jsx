@@ -2,7 +2,7 @@
 
 const Loader = () => {
     return (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-950 text-white">
+        <div className="fixed inset-0 z-9 flex flex-col items-center justify-center bg-zinc-950 text-white">
             {/* Animated spinner */}
             <div className="relative flex items-center justify-center">
                 <div className="h-16 w-16 rounded-full border-4 border-zinc-800" />

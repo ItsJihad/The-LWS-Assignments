@@ -3,7 +3,7 @@ import { useContext, useState } from "react";
 import ApiContext from "../../context/ApiContext";
 import useFetch from "../../hooks/useFetch";
 
-export default function MobileFilterChips() {
+export default function MobileFilterChips({ setLoadedBooks }) {
   const { setFilteredBooks, setLoader } = useContext(ApiContext);
 
   const [activeGenre, setActiveGenre] = useState(null);
@@ -24,6 +24,7 @@ export default function MobileFilterChips() {
     setFilteredBooks(null);
     setActiveGenre(null);
     setActiveRating(0);
+    setLoadedBooks(50);
   };
 
   const HandleGenre = async (genre) => {
@@ -38,6 +39,7 @@ export default function MobileFilterChips() {
     setActiveRating(0);
     setLoader(true);
 
+
     try {
       const res = await fetch(
         `http://localhost:4020/api/books?genre=${encodeURIComponent(genre)}`
@@ -47,6 +49,7 @@ export default function MobileFilterChips() {
 
       const data = await res.json();
       setFilteredBooks(data.data);
+      setLoadedBooks(data.data.length)
     } catch (error) {
       console.error(error);
     } finally {
@@ -70,6 +73,7 @@ export default function MobileFilterChips() {
 
       const data = await res.json();
       setFilteredBooks(data.data);
+      setLoadedBooks(data.data.length)
     } catch (error) {
       console.error(error);
     } finally {
@@ -115,8 +119,8 @@ export default function MobileFilterChips() {
             key={genre}
             onClick={() => HandleGenre(genre)}
             className={`filter-genre shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold font-mono-code border transition-all cursor-pointer ${activeGenre === genre
-                ? "bg-[#0077BC] text-white border-[#0077BC]"
-                : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+              ? "bg-[#0077BC] text-white border-[#0077BC]"
+              : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
               }`}
           >
             {genre}
