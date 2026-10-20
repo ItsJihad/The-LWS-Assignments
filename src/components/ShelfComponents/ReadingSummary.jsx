@@ -1,4 +1,8 @@
+import { useContext } from "react";
+import ApiContext from "../../context/ApiContext";
+
 export default function ReadingSummary() {
+  const { SummaryData } = useContext(ApiContext)
   return (
     <section className="mb-10">
       <h2 className="font-display text-base sm:text-lg text-white uppercase tracking-wider mb-4 flex items-center gap-2">
@@ -14,7 +18,7 @@ export default function ReadingSummary() {
           <div className="absolute right-0 top-0 bottom-0 w-2 bg-[#0077BC]"></div>
           <div>
             <p className="text-xs font-mono-code font-bold text-neutral-400 uppercase tracking-wider mb-1">Total Books</p>
-            <p id="summary-total-books" className="font-display text-3xl sm:text-4xl text-white tracking-tight">4</p>
+            <p id="summary-total-books" className="font-display text-3xl sm:text-4xl text-white tracking-tight">{SummaryData.totalBooks}</p>
           </div>
           <div className="w-11 h-11 sm:w-12 sm:h-12 bg-neutral-900 rounded-xl flex items-center justify-center text-[#0077BC] border border-neutral-800">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -28,7 +32,7 @@ export default function ReadingSummary() {
           <div className="absolute right-0 top-0 bottom-0 w-2 bg-[#D97706]"></div>
           <div>
             <p className="text-xs font-mono-code font-bold text-neutral-400 uppercase tracking-wider mb-1">Currently Reading</p>
-            <p id="summary-reading-books" className="font-display text-3xl sm:text-4xl text-[#D97706] tracking-tight">2</p>
+            <p id="summary-reading-books" className="font-display text-3xl sm:text-4xl text-[#D97706] tracking-tight">{SummaryData.currentlyReading}</p>
             <span className="text-[11px] font-mono-code text-neutral-500">Progress: 1% – 99%</span>
           </div>
           <div className="w-11 h-11 sm:w-12 sm:h-12 bg-neutral-900 rounded-xl flex items-center justify-center text-[#D97706] border border-neutral-800">
@@ -43,7 +47,7 @@ export default function ReadingSummary() {
           <div className="absolute right-0 top-0 bottom-0 w-2 bg-[#009866]"></div>
           <div>
             <p className="text-xs font-mono-code font-bold text-neutral-400 uppercase tracking-wider mb-1">Completed Books</p>
-            <p id="summary-completed-books" className="font-display text-3xl sm:text-4xl text-[#009866] tracking-tight">1</p>
+            <p id="summary-completed-books" className="font-display text-3xl sm:text-4xl text-[#009866] tracking-tight">{SummaryData.completedBooks}</p>
             <span className="text-[11px] font-mono-code text-neutral-500">Progress: 100%</span>
           </div>
           <div className="w-11 h-11 sm:w-12 sm:h-12 bg-neutral-900 rounded-xl flex items-center justify-center text-[#009866] border border-neutral-800">
