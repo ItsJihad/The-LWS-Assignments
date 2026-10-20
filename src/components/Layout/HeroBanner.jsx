@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import ApiContext from "../../context/ApiContext";
 import useFetch from "../../hooks/useFetch";
 
-export default function HeroBanner() {
+export default function HeroBanner({ setShelf }) {
   const { AllBooks, setLoader } = useContext(ApiContext);
   const [randomId, setRandomId] = useState([]);
 
@@ -61,7 +61,7 @@ export default function HeroBanner() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-8 sm:mb-10">
               <a
                 href="#books-catalog"
-                className="px-6 py-3.5 bg-[#0077BC] hover:bg-[#006097] text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-[#0077BC]/30 hover:shadow-[#0077BC]/50 hover:-translate-y-0.5 transition-all min-h-[48px]"
+                className="px-6 py-3.5 bg-[#0077BC] hover:bg-[#006097] text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-[#0077BC]/30 hover:shadow-[#0077BC]/50 hover:-translate-y-0.5 transition-all hover:cursor-pointer"
               >
                 <span>Explore {AllBooks.length} Books</span>
                 <svg
@@ -79,9 +79,9 @@ export default function HeroBanner() {
                 </svg>
               </a>
 
-              <a
-                href="reading-list.html"
-                className="px-6 py-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider border border-neutral-700 flex items-center justify-center gap-2.5 hover:-translate-y-0.5 transition-all min-h-[48px]"
+              <button
+                onClick={() => setShelf(false)}
+                className="px-6 py-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider border border-neutral-700 flex items-center justify-center gap-2.5 hover:-translate-y-0.5 transition-all hover:cursor-pointer"
               >
                 <svg
                   className="w-4 h-4 text-[#009866]"
@@ -97,10 +97,10 @@ export default function HeroBanner() {
                   />
                 </svg>
                 <span>My Reading Shelf</span>
-                <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full">
+                <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full ">
                   4
                 </span>
-              </a>
+              </button>
             </div>
 
             {/* Quick Metrics Bar */}
