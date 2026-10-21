@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import useFetch from "../../hooks/useFetch";
 import removeFromReadingList from "../../utils/RemoveBooks";
+import updateProgress from "../../utils/UpdateBooks";
 import NoBooksFound from "../Common/NoBooksFound";
 
-export default function ShelfItem({ setSummary }) {
+export default function Shelfbook({ setSummary }) {
   const { Apidata } = useFetch("http://localhost:4020/api/reading-list");
   const [reading, setReading] = useState([]);
 
@@ -27,14 +28,37 @@ export default function ShelfItem({ setSummary }) {
     setSummary(summarydata.data);
   };
 
+  const HandleProgressUpdate = async (id, progress) => {
+    try {
+      await updateProgress(id, Number(progress));
+
+      setReading((prev) =>
+        prev.map((book) =>
+          book.id === id
+            ? { ...book, progress: Number(progress) }
+            : book
+        )
+      );
+      const response = await fetch("http://localhost:4020/api/reading-list/summary");
+      if (!response.ok) {
+        throw new Error("Failed to fetch updated summary");
+      }
+
+      const result = await response.json();
+      setSummary(result.data);
+
+    } catch (error) {
+      console.error("Progress update failed:", error);
+    }
+  };
+
+
   return (
     <>
       {(reading?.length !== 0 &&
         reading.map((book) => (
-          <div
-            key={book.id}
-            className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all"
-          >
+
+          <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
             {/* Book Thumbnail & Info */}
             <div className="flex gap-4 sm:gap-5 items-center flex-1 w-full">
               <div className="w-16 h-24 sm:w-20 sm:h-28 bg-neutral-900 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center p-1 border border-neutral-800">
@@ -44,6 +68,7 @@ export default function ShelfItem({ setSummary }) {
                   className="h-full w-auto object-contain rounded"
                 />
               </div>
+
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                   <span className="px-2 py-0.5 bg-neutral-800 text-neutral-300 text-[11px] sm:text-xs font-mono-code rounded font-medium">
@@ -53,13 +78,13 @@ export default function ShelfItem({ setSummary }) {
                     ★ {book.book.rating}
                   </span>
                 </div>
+
                 <h3 className="font-display text-base sm:text-lg text-white mb-1 truncate">
                   {book.book.title}
                 </h3>
+
                 <p className="text-xs sm:text-sm text-neutral-400 truncate">
-                  By{" "}
-                  <span className="text-neutral-200">{book.book.author}</span> •{" "}
-                  {book.book.publishedYear}
+                  By <span className="text-neutral-200">{book.book.author}</span> • {book.book.publishedYear}
                 </p>
               </div>
             </div>
@@ -80,17 +105,18 @@ export default function ShelfItem({ setSummary }) {
                 <div
                   className="h-full transition-all duration-500 rounded-full bg-[#0077BC]"
                   style={{ width: `${book.progress}%` }}
-                ></div>
+                />
               </div>
 
-              {/* Progress Select Dropdown & Remove Button for Mobile */}
+              {/* Progress Select & Mobile Remove Button */}
               <div className="flex items-center gap-2 sm:gap-3 mt-1">
                 <label className="text-xs text-neutral-400 shrink-0">
                   Update:
                 </label>
+
                 <select
-                  data-reading-id="1"
-                  defaultValue={book.progress}
+                  onChange={(e) => HandleProgressUpdate(book.id, e.target.value)}
+                  value={book.progress}
                   className="progress-select bg-neutral-900 border border-neutral-700 text-white text-xs rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-[#0077BC] focus:border-transparent outline-none flex-1 font-mono-code cursor-pointer min-h-[44px]"
                 >
                   <option value="0">0% - Not Started</option>
@@ -99,6 +125,7 @@ export default function ShelfItem({ setSummary }) {
                   <option value="75">75% - Finishing</option>
                   <option value="100">100% - Completed</option>
                 </select>
+
                 <button
                   data-reading-id="1"
                   className="btn-remove-reading-item lg:hidden px-3.5 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center justify-center min-h-[44px] cursor-pointer"
@@ -121,10 +148,11 @@ export default function ShelfItem({ setSummary }) {
               </div>
             </div>
 
-            {/* Desktop Remove Action Button */}
+            {/* Desktop Remove Button */}
             <div className="hidden lg:flex w-full lg:w-auto justify-end">
               <button
-                onClick={() => HandleRemove(book.book.id)}
+                onClick={() => HandleRemove(book.id)}
+
                 className="btn-remove-reading-item px-4 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center gap-2 cursor-pointer min-h-[44px]"
                 title="Remove from Shelf"
               >
@@ -145,6 +173,7 @@ export default function ShelfItem({ setSummary }) {
               </button>
             </div>
           </div>
+
         ))) || <NoBooksFound />}
     </>
   );
