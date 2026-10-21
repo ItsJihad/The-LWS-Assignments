@@ -2,7 +2,9 @@ import { useContext, useEffect, useState } from "react";
 import ApiContext from "../../context/ApiContext";
 import useFetch from "../../hooks/useFetch";
 
-export default function HeroBanner({ setShelf }) {
+export default function HeroBanner({ setShelf ,summary }) {
+
+  
   const { AllBooks, setLoader } = useContext(ApiContext);
   const [randomId, setRandomId] = useState([]);
 
@@ -98,7 +100,7 @@ export default function HeroBanner({ setShelf }) {
                 </svg>
                 <span>My Reading Shelf</span>
                 <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full ">
-                  4
+                   {summary.totalBooks}
                 </span>
               </button>
             </div>

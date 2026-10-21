@@ -14,8 +14,12 @@ const ApiProvider = ({ children }) => {
     setLoader,
   } = useFetch("http://localhost:4020/api/books");
 
-  const { Apidata: SummaryData } = useFetch('http://localhost:4020/api/reading-list/summary')
-  const { Apidata: ReadingList } = useFetch('http://localhost:4020/api/reading-list')
+
+
+
+
+
+
 
 
 
@@ -31,9 +35,8 @@ const ApiProvider = ({ children }) => {
         setOpenModal,
         filteredBooks,
         setFilteredBooks,
-        setLoader,
-        SummaryData,
-        ReadingList
+        setLoader 
+
       }}
     >
       {children}

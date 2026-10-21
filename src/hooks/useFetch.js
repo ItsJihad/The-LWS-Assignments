@@ -22,6 +22,6 @@ function useFetch(url) {
 
     getBooks();
   }, [url]);
-  return { Apidata, loader ,setLoader};
+  return { Apidata,setApidata, loader ,setLoader};
 }
 export default useFetch;

@@ -1,4 +1,4 @@
-export default function Header({ setShelf }) {
+export default function Header({ setShelf,summary }) {
   return (
     <header className="sticky top-0 z-8 bg-[#111111]/95 backdrop-blur-md border-b border-neutral-800 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,7 +63,7 @@ export default function Header({ setShelf }) {
               </svg>
               <span>Shelf</span>
               <span className="reading-list-count inline-flex items-center justify-center px-2 py-0.5 text-xs font-mono-code font-bold bg-[#0077BC] text-white rounded-full transition-transform">
-                4
+                {summary.totalBooks}
               </span>
             </button>
           </nav>
