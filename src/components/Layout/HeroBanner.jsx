@@ -1,8 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import ApiContext from "../../context/ApiContext";
 import useFetch from "../../hooks/useFetch";
+import addBookToReadingList from "../../utils/AddBooks";
+import { toast } from "react-toastify";
 
-export default function HeroBanner({ setShelf ,summary }) {
+export default function HeroBanner({ setShelf ,summary,setSummary }) {
 
   
   const { AllBooks, setLoader } = useContext(ApiContext);
@@ -22,6 +24,28 @@ export default function HeroBanner({ setShelf ,summary }) {
       setLoader(false);
     })();
   }, [AllBooks.length, setLoader]);
+
+
+    const HandleAdd = async (id) => {
+    try {
+      await addBookToReadingList(id);
+
+      setSummary((prev) => ({
+        ...prev,
+        totalBooks: prev.totalBooks + 1,
+      }));
+
+      toast.success("Book added to your shelf!");
+    } catch (error) {
+      if (error.response?.status === 409) {
+        toast.warning("This book is already on your shelf!");
+      } else {
+        toast.error("This book is already on your shelf!");
+      }
+    }
+  };
+
+
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#111111] via-[#0E0E0E] to-[#0A0A0A] border-b border-neutral-800 py-10 sm:py-14 lg:py-20">
@@ -213,7 +237,7 @@ export default function HeroBanner({ setShelf ,summary }) {
                           {Spotbook.price}
                         </span>
                         <button
-                          id="hero-featured-btn"
+                          onClick={()=>HandleAdd(Spotbook.id)}
                           data-book-id="1"
                           className="px-4 py-2.5 bg-neutral-800 hover:bg-[#DC2626] text-white border border-neutral-700 hover:border-red-600 rounded-lg text-xs font-mono-code font-bold uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 shadow-md cursor-pointer min-h-[40px]"
                         >
@@ -230,7 +254,7 @@ export default function HeroBanner({ setShelf ,summary }) {
                               d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
                             />
                           </svg>
-                          <span>Remove from Shelf</span>
+                          <span>Add To Shelf</span>
                         </button>
                       </div>
                     </div>

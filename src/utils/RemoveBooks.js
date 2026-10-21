@@ -3,6 +3,6 @@ async function removeFromReadingList(id) {
     method: 'DELETE'
   });
   const data = await res.json();
-  console.log(data);
+ 
 }
 export default removeFromReadingList

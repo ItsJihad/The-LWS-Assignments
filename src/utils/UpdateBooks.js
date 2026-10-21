@@ -5,6 +5,6 @@ async function updateProgress(id, progress) {
     body: JSON.stringify({ progress })
   });
   const data = await res.json();
-  console.log(data);
+ 
 }
 export default updateProgress ;

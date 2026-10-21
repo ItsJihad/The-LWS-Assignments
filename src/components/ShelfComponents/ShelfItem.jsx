@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import useFetch from "../../hooks/useFetch";
 import removeFromReadingList from "../../utils/RemoveBooks";
 import updateProgress from "../../utils/UpdateBooks";
@@ -15,12 +16,12 @@ export default function Shelfbook({ setSummary }) {
   }, [Apidata]);
 
   const HandleRemove = async (id) => {
-    console.log("clicking");
+
     await removeFromReadingList(id);
     const res = await fetch("http://localhost:4020/api/reading-list");
     const data = await res.json();
     setReading(data.data);
-
+    toast.warning("Book Removed From shelf!");
     const response = await fetch(
       "http://localhost:4020/api/reading-list/summary",
     );
