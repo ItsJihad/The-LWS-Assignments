@@ -1,6 +1,11 @@
-export default function BookDataDetails({ BookData, setOpenModal }) {
+import { useState } from "react";
+import { toast } from "react-toastify";
+import addBookToReadingList from "../../utils/AddBooks";
+
+export default function BookDataDetails({ BookData, setOpenModal, setSummary }) {
 
   if (!BookData) return null;
+
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
@@ -85,16 +90,7 @@ export default function BookDataDetails({ BookData, setOpenModal }) {
             <Detail label="BOOK ID" value={BookData.id} />
           </div>
 
-          {/* Action buttons - visual only */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <div className="flex flex-1 items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-black hover:cursor-pointer">
-              Add to Bookshelf
-            </div>
-
-            <button onClick={() => setOpenModal(false)} className="flex items-center justify-center rounded-xl border border-white/10 bg-[#242424] px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-white hover:cursor-pointer">
-              Close details
-            </button>
-          </div>
+          
         </div>
       </div>
     </div>

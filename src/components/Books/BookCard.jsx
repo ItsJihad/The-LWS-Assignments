@@ -65,7 +65,7 @@ export default function BookCard({ book, setSummary }) {
 
   return (
     <>
-      {OpenModal && <BookDetailsModal {...{ BookData, setOpenModal }} />}
+      {OpenModal && <BookDetailsModal {...{ BookData, setOpenModal, setSummary }} />}
       <article className="group bg-[#111111] rounded-xl border border-neutral-800/80 hover:border-[#0077BC] transition-all duration-300 flex flex-col overflow-hidden z-7 shadow-lg hover:shadow-2xl hover:shadow-[#0077BC]/10 hover:-translate-y-1">
         {/* Book Cover Container */}
         <div
@@ -112,8 +112,8 @@ export default function BookCard({ book, setSummary }) {
           <button
             onClick={isOnShelf ? HandleRemove : HandleAdd}
             className={`w-full py-3 px-4 rounded-xl font-bold text-xs hover:cursor-pointer uppercase ${isOnShelf
-                ? "bg-red-600 hover:bg-red-700 text-white"
-                : "bg-[#0077BC] hover:bg-[#0C7566] text-white"
+              ? "bg-red-600 hover:bg-red-700 text-white"
+              : "bg-[#0077BC] hover:bg-[#0C7566] text-white"
               }`}
           >
             {isOnShelf ? "Remove from Shelf" : "Add to Shelf"}
