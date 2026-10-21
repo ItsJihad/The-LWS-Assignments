@@ -59,7 +59,7 @@ export default function Shelfbook({ setSummary }) {
       {(reading?.length !== 0 &&
         reading.map((book) => (
 
-          <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
+          <div key={book.id} className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
             {/* Book Thumbnail & Info */}
             <div className="flex gap-4 sm:gap-5 items-center flex-1 w-full">
               <div className="w-16 h-24 sm:w-20 sm:h-28 bg-neutral-900 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center p-1 border border-neutral-800">
