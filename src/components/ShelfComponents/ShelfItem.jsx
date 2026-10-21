@@ -16,7 +16,6 @@ export default function Shelfbook({ setSummary }) {
   }, [Apidata]);
 
   const HandleRemove = async (id) => {
-
     await removeFromReadingList(id);
     const res = await fetch("http://localhost:4020/api/reading-list");
     const data = await res.json();
@@ -35,31 +34,31 @@ export default function Shelfbook({ setSummary }) {
 
       setReading((prev) =>
         prev.map((book) =>
-          book.id === id
-            ? { ...book, progress: Number(progress) }
-            : book
-        )
+          book.id === id ? { ...book, progress: Number(progress) } : book,
+        ),
       );
-      const response = await fetch("http://localhost:4020/api/reading-list/summary");
+      const response = await fetch(
+        "http://localhost:4020/api/reading-list/summary",
+      );
       if (!response.ok) {
         throw new Error("Failed to fetch updated summary");
       }
 
       const result = await response.json();
       setSummary(result.data);
-
     } catch (error) {
       console.error("Progress update failed:", error);
     }
   };
 
-
   return (
     <>
       {(reading?.length !== 0 &&
         reading.map((book) => (
-
-          <div key={book.id} className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
+          <div
+            key={book.id}
+            className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all"
+          >
             {/* Book Thumbnail & Info */}
             <div className="flex gap-4 sm:gap-5 items-center flex-1 w-full">
               <div className="w-16 h-24 sm:w-20 sm:h-28 bg-neutral-900 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center p-1 border border-neutral-800">
@@ -85,7 +84,9 @@ export default function Shelfbook({ setSummary }) {
                 </h3>
 
                 <p className="text-xs sm:text-sm text-neutral-400 truncate">
-                  By <span className="text-neutral-200">{book.book.author}</span> • {book.book.publishedYear}
+                  By{" "}
+                  <span className="text-neutral-200">{book.book.author}</span> •{" "}
+                  {book.book.publishedYear}
                 </p>
               </div>
             </div>
@@ -116,7 +117,9 @@ export default function Shelfbook({ setSummary }) {
                 </label>
 
                 <select
-                  onChange={(e) => HandleProgressUpdate(book.id, e.target.value)}
+                  onChange={(e) =>
+                    HandleProgressUpdate(book.id, e.target.value)
+                  }
                   value={book.progress}
                   className="progress-select bg-neutral-900 border border-neutral-700 text-white text-xs rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-[#0077BC] focus:border-transparent outline-none flex-1 font-mono-code cursor-pointer min-h-[44px]"
                 >
@@ -153,7 +156,6 @@ export default function Shelfbook({ setSummary }) {
             <div className="hidden lg:flex w-full lg:w-auto justify-end">
               <button
                 onClick={() => HandleRemove(book.id)}
-
                 className="btn-remove-reading-item px-4 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center gap-2 cursor-pointer min-h-[44px]"
                 title="Remove from Shelf"
               >
@@ -174,7 +176,6 @@ export default function Shelfbook({ setSummary }) {
               </button>
             </div>
           </div>
-
         ))) || <NoBooksFound />}
     </>
   );

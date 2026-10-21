@@ -1,24 +1,19 @@
-import { useState } from "react";
-import { toast } from "react-toastify";
-import addBookToReadingList from "../../utils/AddBooks";
-
-export default function BookDataDetails({ BookData, setOpenModal, setSummary }) {
-
+export default function BookDataDetails({ BookData, setOpenModal }) {
   if (!BookData) return null;
-
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
       <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#111111] shadow-2xl">
-
         {/* Close icon - visual only */}
-        <div onClick={() => setOpenModal(false)} className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/60 text-2xl text-gray-300 hover:cursor-pointer">
+        <div
+          onClick={() => setOpenModal(false)}
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/60 text-2xl text-gray-300 hover:cursor-pointer"
+        >
           &times;
         </div>
 
         {/* Book hero */}
         <div className="flex flex-col gap-8 bg-[#191919] p-6 pt-16 sm:flex-row sm:items-center sm:p-10">
-
           {/* Cover */}
           <div className="flex shrink-0 justify-center sm:w-52">
             <div className="w-44 overflow-hidden rounded-lg border border-white/10 shadow-2xl sm:w-48">
@@ -66,16 +61,12 @@ export default function BookDataDetails({ BookData, setOpenModal, setSummary }) 
                 Published {BookData.publishedYear}
               </span>
             </div>
-
-
           </div>
         </div>
 
         {/* Additional details */}
         <div className="p-6 sm:p-10">
-          <h3 className="text-lg font-bold text-white">
-            About this book
-          </h3>
+          <h3 className="text-lg font-bold text-white">About this book</h3>
 
           <p className="mt-3 text-sm leading-7 text-gray-400">
             {BookData.description}
@@ -89,8 +80,6 @@ export default function BookDataDetails({ BookData, setOpenModal, setSummary }) 
             <Detail label="PRICE" value={BookData.price} />
             <Detail label="BOOK ID" value={BookData.id} />
           </div>
-
-          
         </div>
       </div>
     </div>
