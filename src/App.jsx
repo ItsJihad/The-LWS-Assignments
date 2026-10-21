@@ -14,7 +14,9 @@ import useFetch from "./hooks/useFetch";
 export default function App() {
   const { AllBooks } = useContext(ApiContext);
   const [OpenShelf, setShelf] = useState(true);
-  const [loadedBooks, setLoadedBooks] = useState(AllBooks.length?AllBooks.length : 50);
+  const [loadedBooks, setLoadedBooks] = useState(
+    AllBooks.length ? AllBooks.length : 50,
+  );
   const [summary, setSummary] = useState({
     totalBooks: 0,
     currentlyReading: 0,
@@ -25,20 +27,22 @@ export default function App() {
   );
 
   useEffect(() => {
-    (()=>{
+    (() => {
       if (summaryData && !Array.isArray(summaryData)) {
-      setSummary(summaryData);
-    }
-    })()
+        setSummary(summaryData);
+      }
+    })();
   }, [summaryData]);
+
+  const [results, setResults] = useState(null);
 
   return (
     <div className="min-h-screen flex flex-col antialiased selection:bg-[#0077BC] selection:text-white bg-[#0A0A0A] text-[#F3F4F6] overflow-x-hidden">
       <ToastContainer />
-      <Header {...{setShelf,summary}} />
+      <Header {...{ setShelf, summary, setResults,setLoadedBooks }} />
       {(OpenShelf && (
         <section>
-          <HeroBanner {...{setShelf,summary }} />
+          <HeroBanner {...{ setShelf, summary }} />
           <main
             id="books-catalog"
             className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full scroll-mt-20"
@@ -49,14 +53,15 @@ export default function App() {
 
               <section className="flex-1 w-full">
                 <CatalogControls loadedBooks={loadedBooks} />
-                <BookGrid Books={AllBooks} />
+
+                <BookGrid {...{ AllBooks, results }} />
               </section>
             </div>
           </main>
         </section>
       )) || (
           <section>
-            <TheShelf {...{setShelf,summary, setSummary }} />
+            <TheShelf {...{ setShelf, summary, setSummary }} />
           </section>
         )}
 

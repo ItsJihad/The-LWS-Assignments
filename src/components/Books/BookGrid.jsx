@@ -1,22 +1,36 @@
 import { useContext } from "react";
 import ApiContext from "../../context/ApiContext";
 import BookCard from "../Books/BookCard";
+import NoBooksFound from "../Common/NoBooksFound";
 
-export default function BookGrid({ Books }) {
+export default function BookGrid({ AllBooks: Books, results }) {
   const { filteredBooks } = useContext(ApiContext);
 
   return (
     <>
-      {filteredBooks === null ? (
+      {results !== null ? (
+        results.length > 0 ? (
+          <div
+            id="books-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"
+          >
+            {results.map((book) => (
+              <BookCard key={book.id} book={book} />
+            ))}
+          </div>
+        ) : (
+          <NoBooksFound />
+        )
+      ) : filteredBooks === null ? (
         <div
           id="books-grid"
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"
         >
-          {Books.map((book) => {
-            return <BookCard key={book.id} book={book} />;
-          })}
+          {Books.map((book) => (
+            <BookCard key={book.id} book={book} />
+          ))}
         </div>
-      ) : (
+      ) : filteredBooks.length > 0 ? (
         <div
           id="books-grid"
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6"
@@ -25,6 +39,8 @@ export default function BookGrid({ Books }) {
             <BookCard key={book.id} book={book} />
           ))}
         </div>
+      ) : (
+        <NoBooksFound />
       )}
     </>
   );
