@@ -35,6 +35,7 @@ export default function App() {
   }, [summaryData]);
 
   const [results, setResults] = useState(null);
+  const [sorted, setSorted] = useState(null);
 
   return (
     <div className="min-h-screen flex flex-col antialiased selection:bg-[#0077BC] selection:text-white bg-[#0A0A0A] text-[#F3F4F6] overflow-x-hidden">
@@ -52,9 +53,9 @@ export default function App() {
               <SidebarFilters setLoadedBooks={setLoadedBooks} />
 
               <section className="flex-1 w-full">
-                <CatalogControls loadedBooks={loadedBooks} />
+                <CatalogControls  {...{loadedBooks,setSorted,setLoadedBooks}} />
 
-                <BookGrid {...{ AllBooks, results }} />
+                <BookGrid {...{ AllBooks, results,sorted }} />
               </section>
             </div>
           </main>
