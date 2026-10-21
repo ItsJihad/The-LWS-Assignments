@@ -1,15 +1,15 @@
 import { useContext, useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import ApiContext from "../../context/ApiContext";
 import useFetch from "../../hooks/useFetch";
 import addBookToReadingList from "../../utils/AddBooks";
-import { toast } from "react-toastify";
 
-export default function HeroBanner({ setShelf ,summary,setSummary }) {
+export default function HeroBanner({ setShelf, summary, setSummary }) {
 
-  
+
   const { AllBooks, setLoader } = useContext(ApiContext);
   const [randomId, setRandomId] = useState([]);
-
+  const [ShelfBooks, setShelfBooks] = useState([]);
   const { Apidata: Spotbook } = useFetch(
     `http://localhost:4020/api/books/${randomId}`,
   );
@@ -26,9 +26,22 @@ export default function HeroBanner({ setShelf ,summary,setSummary }) {
   }, [AllBooks.length, setLoader]);
 
 
-    const HandleAdd = async (id) => {
+
+  const isOnShelf = ShelfBooks.some(
+    (item) => String(item.bookId) === String(Spotbook.id)
+  );
+
+
+
+  const HandleAdd = async () => {
     try {
-      await addBookToReadingList(id);
+      await addBookToReadingList(Spotbook.id);
+
+      // Update the shelf immediately
+      setShelfBooks((prev) => [
+        ...prev,
+        { bookId: Spotbook.id, progress: 0 },
+      ]);
 
       setSummary((prev) => ({
         ...prev,
@@ -37,11 +50,39 @@ export default function HeroBanner({ setShelf ,summary,setSummary }) {
 
       toast.success("Book added to your shelf!");
     } catch (error) {
-      if (error.response?.status === 409) {
-        toast.warning("This book is already on your shelf!");
-      } else {
-        toast.error("This book is already on your shelf!");
+      toast.error(
+        error.response?.status === 409
+          ? "This book is already on your shelf!"
+          : "Failed to add book."
+      );
+    }
+  };
+
+  const HandleRemove = async () => {
+    try {
+      const res = await fetch(
+        `http://localhost:4020/api/reading-list/${Spotbook.id}`,
+        { method: "DELETE" }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to remove book");
       }
+
+      setShelfBooks((prev) =>
+        prev.filter(
+          (item) => String(item.bookId) !== String(Spotbook.id)
+        )
+      );
+
+      setSummary((prev) => ({
+        ...prev,
+        totalBooks: Math.max(0, prev.totalBooks - 1),
+      }));
+
+      toast.warning("Book removed from your shelf!");
+    } catch {
+      toast.error("Failed to remove book.");
     }
   };
 
@@ -124,7 +165,7 @@ export default function HeroBanner({ setShelf ,summary,setSummary }) {
                 </svg>
                 <span>My Reading Shelf</span>
                 <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full ">
-                   {summary.totalBooks}
+                  {summary.totalBooks}
                 </span>
               </button>
             </div>
@@ -237,24 +278,13 @@ export default function HeroBanner({ setShelf ,summary,setSummary }) {
                           {Spotbook.price}
                         </span>
                         <button
-                          onClick={()=>HandleAdd(Spotbook.id)}
-                          data-book-id="1"
-                          className="px-4 py-2.5 bg-neutral-800 hover:bg-[#DC2626] text-white border border-neutral-700 hover:border-red-600 rounded-lg text-xs font-mono-code font-bold uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 shadow-md cursor-pointer min-h-[40px]"
+                          onClick={isOnShelf ? HandleRemove : HandleAdd}
+                          className={`w-full py-3 px-4 rounded-xl font-bold text-xs hover:cursor-pointer uppercase ${isOnShelf
+                            ? "bg-red-600 hover:bg-red-700 text-white"
+                            : "bg-[#0077BC] hover:bg-[#0C7566] text-white"
+                            }`}
                         >
-                          <svg
-                            className="w-3.5 h-3.5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                            />
-                          </svg>
-                          <span>Add To Shelf</span>
+                          {isOnShelf ? "Remove from Shelf" : "Add to Shelf"}
                         </button>
                       </div>
                     </div>

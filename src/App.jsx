@@ -40,11 +40,11 @@ export default function App() {
   return (
 
     <div className="min-h-screen flex flex-col antialiased selection:bg-[#0077BC] selection:text-white bg-[#0A0A0A] text-[#F3F4F6] overflow-x-hidden">
-      <ToastContainer position="top-right" autoClose={3000} />
+      <ToastContainer position="bottom-right" autoClose={3000} />
       <Header {...{ setShelf, summary, setResults, setLoadedBooks }} />
       {(OpenShelf && (
         <section>
-          <HeroBanner {...{ setShelf, summary,setSummary }} />
+          <HeroBanner {...{ setShelf, summary, setSummary }} />
           <main
             id="books-catalog"
             className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full scroll-mt-20"

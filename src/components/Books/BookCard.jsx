@@ -5,13 +5,23 @@ import addBookToReadingList from "../../utils/AddBooks";
 import BookDetailsModal from "../Books/BookDetails";
 
 export default function BookCard({ book, setSummary }) {
-  const [OpenModal, setOpenModal] = useState(false)
-  const { Apidata: BookData } = useFetch(`http://localhost:4020/api/books/${book.id}`)
+  const [OpenModal, setOpenModal] = useState(false);
+  const { Apidata: BookData } = useFetch(
+    `http://localhost:4020/api/books/${book.id}`,
+  );
 
-  const HandleAdd = async (id) => {
+  const [ShelfBooks, setShelfBooks] = useState([]);
+  const isOnShelf = ShelfBooks.some(
+    (item) => String(item.bookId) === String(book.id),
+  );
+
+  const HandleAdd = async () => {
     try {
-      await addBookToReadingList(id);
+      await addBookToReadingList(book.id);
 
+      // Update the shelf immediately
+      setShelfBooks((prev) => [...prev, { bookId: book.id, progress: 0 }]);
+      // what happened here, setShelfBooks has its previous state object , so it just spreaded it and replaced the id and progress with new one.
       setSummary((prev) => ({
         ...prev,
         totalBooks: prev.totalBooks + 1,
@@ -19,11 +29,37 @@ export default function BookCard({ book, setSummary }) {
 
       toast.success("Book added to your shelf!");
     } catch (error) {
-      if (error.response?.status === 409) {
-        toast.warning("This book is already on your shelf!");
-      } else {
-        toast.error("This book is already on your shelf!");
+      toast.error(
+        error.response?.status === 409
+          ? "This book is already on your shelf!"
+          : "Failed to add book.",
+      );
+    }
+  };
+
+  const HandleRemove = async () => {
+    try {
+      const res = await fetch(
+        `http://localhost:4020/api/reading-list/${book.id}`,
+        { method: "DELETE" },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to remove book");
       }
+
+      setShelfBooks((prev) =>
+        prev.filter((item) => String(item.bookId) !== String(book.id)),
+      );
+
+      setSummary((prev) => ({
+        ...prev,
+        totalBooks: Math.max(0, prev.totalBooks - 1),
+      }));
+
+      toast.warning("Book removed from your shelf!");
+    } catch {
+      toast.error("Failed to remove book.");
     }
   };
 
@@ -32,10 +68,12 @@ export default function BookCard({ book, setSummary }) {
       {OpenModal && <BookDetailsModal {...{ BookData, setOpenModal }} />}
       <article className="group bg-[#111111] rounded-xl border border-neutral-800/80 hover:border-[#0077BC] transition-all duration-300 flex flex-col overflow-hidden z-7 shadow-lg hover:shadow-2xl hover:shadow-[#0077BC]/10 hover:-translate-y-1">
         {/* Book Cover Container */}
-        <div onClick={() => setOpenModal(true)} className="relative bg-neutral-900 h-64 overflow-hidden flex items-center justify-center p-3">
+        <div
+          onClick={() => setOpenModal(true)}
+          className="relative bg-neutral-900 h-64 overflow-hidden flex items-center justify-center p-3"
+        >
           <img
             src={book.coverImage}
-
             alt="Clean Code Book Cover"
             className="h-full w-auto max-w-full object-contain rounded-md shadow-md group-hover:scale-105 transition-transform duration-300 hover:cursor-pointer"
             loading="lazy"
@@ -72,13 +110,13 @@ export default function BookCard({ book, setSummary }) {
 
           {/* Action Button */}
           <button
-            onClick={() => HandleAdd(book.id)}
-            className="btn-toggle-reading-list z-10 w-full py-3 px-4 rounded-xl font-mono-code font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer min-h-[44px] bg-[#0077BC] hover:bg-[#DC2626] text-white border border-neutral-700 hover:border-red-600"
+            onClick={isOnShelf ? HandleRemove : HandleAdd}
+            className={`w-full py-3 px-4 rounded-xl font-bold text-xs hover:cursor-pointer uppercase ${isOnShelf
+                ? "bg-red-600 hover:bg-red-700 text-white"
+                : "bg-[#0077BC] hover:bg-[#0C7566] text-white"
+              }`}
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-            Add To Shelf
+            {isOnShelf ? "Remove from Shelf" : "Add to Shelf"}
           </button>
         </div>
       </article>
