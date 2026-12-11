@@ -19,6 +19,7 @@ main
 ├── assignment-01 - NexusFlow
 ├── assignment-02 - Project Hub
 ├── assignment-03 - Bento Budget
+├── assignment-04 - BoofShelf
 ├── ...
 ```
 
